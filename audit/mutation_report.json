@@ -1,0 +1,230 @@
+{
+  "task_id": 18580,
+  "sub_id": "#09567",
+  "project": "PulseStream-Social",
+  "recorded_at_utc": "2027-01-01T03:50:35.800178Z",
+  "reproducibility": {
+    "run_type": "live_host_mutation_audit_snapshot",
+    "byte_reproducible": false,
+    "verdict_reproducible": true,
+    "host_env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.3",
+      "sqlite": "3.45.1"
+    }
+  },
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "passed": true,
+  "mutants": [
+    {
+      "mutant_id": "MUT-01",
+      "milestone": "M1",
+      "file": "solution/reference_app/schema_registry.py",
+      "description": "Reject legacy v1 payloads that omit optional schema_version key",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1851.02,
+      "killing_evidence": [
+        "E   AssertionError: assert 3 == 4",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:365: AssertionError: assert 3 == 4",
+        "FAILED tests/test_outputs.py::test_v1_clean_event_ingestion_regression - asse...",
+        "FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation"
+      ]
+    },
+    {
+      "mutant_id": "MUT-02",
+      "milestone": "M1",
+      "file": "solution/reference_app/schema_registry.py",
+      "description": "Disable future clock skew guard (accept arbitrarily future client timestamps)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1868.3,
+      "killing_evidence": [
+        "E   AssertionError: assert 5 == 4",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:365: AssertionError: assert 5 == 4",
+        "FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation",
+        "FAILED tests/test_outputs.py::test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat"
+      ]
+    },
+    {
+      "mutant_id": "MUT-03",
+      "milestone": "M1",
+      "file": "solution/reference_app/schema_registry.py",
+      "description": "Allow negative v2 dwell_ms values instead of quarantining to DLQ",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1836.09,
+      "killing_evidence": [
+        "E   AssertionError: assert 5 == 4",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:365: AssertionError: assert 5 == 4",
+        "FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation",
+        "FAILED tests/test_outputs.py::test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay"
+      ]
+    },
+    {
+      "mutant_id": "MUT-04",
+      "milestone": "M1",
+      "file": "solution/reference_app/schema_registry.py",
+      "description": "Drop forward-compatible unknown optional v2 extension fields instead of preserving in raw_extras",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1979.4,
+      "killing_evidence": [
+        "E   AssertionError: assert {} == {'ab_bucket':...k_type': '5g'}",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:374: AssertionError: assert {} == {'ab_bucket':...k_type': '5g'}",
+        "FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation"
+      ]
+    },
+    {
+      "mutant_id": "MUT-05",
+      "milestone": "M1",
+      "file": "solution/reference_app/schema_registry.py",
+      "description": "Disable ISO-2 uppercase country_code validation for v2 events",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2045.9,
+      "killing_evidence": [
+        "E   AssertionError: assert 5 == 4",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:365: AssertionError: assert 5 == 4",
+        "FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation"
+      ]
+    },
+    {
+      "mutant_id": "MUT-06",
+      "milestone": "M2",
+      "file": "solution/reference_app/watermark_window.py",
+      "description": "Allow event-time watermark to regress backwards when a late event arrives",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1873.34,
+      "killing_evidence": [
+        "FAILED tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections",
+        "FAILED tests/test_outputs.py::test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat"
+      ]
+    },
+    {
+      "mutant_id": "MUT-07",
+      "milestone": "M2",
+      "file": "solution/reference_app/watermark_window.py",
+      "description": "Off-by-one allowed-lateness boundary (> instead of >= on window expiration)",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2052.92,
+      "killing_evidence": [
+        "FAILED tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections"
+      ]
+    },
+    {
+      "mutant_id": "MUT-08",
+      "milestone": "M2",
+      "file": "solution/reference_app/watermark_window.py",
+      "description": "Silently drop late-allowed events instead of folding into hourly windows",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2117.27,
+      "killing_evidence": [
+        "FAILED tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections"
+      ]
+    },
+    {
+      "mutant_id": "MUT-09",
+      "milestone": "M2",
+      "file": "solution/reference_app/watermark_window.py",
+      "description": "Suppress CorrectionDelta emission when folding late events into closed windows",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2467.39,
+      "killing_evidence": [
+        "FAILED tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections"
+      ]
+    },
+    {
+      "mutant_id": "MUT-10",
+      "milestone": "M3",
+      "file": "solution/reference_app/idempotent_sink.py",
+      "description": "Revert SQLite journal mode from WAL to DELETE",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1995.58,
+      "killing_evidence": [
+        "E   AssertionError: assert 'delete' == 'wal'",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:558: AssertionError: assert 'delete' == 'wal'",
+        "E   AssertionError: assert 'delete' == 'wal'",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:912: AssertionError: assert 'delete' == 'wal'"
+      ]
+    },
+    {
+      "mutant_id": "MUT-11",
+      "milestone": "M3",
+      "file": "solution/reference_app/idempotent_sink.py",
+      "description": "Bypass pre-watermark duplicate existence check so late retries pollute LATE_BEYOND_WATERMARK DLQ",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 2410.7,
+      "killing_evidence": [
+        "FAILED tests/test_outputs.py::test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay"
+      ]
+    },
+    {
+      "mutant_id": "MUT-12",
+      "milestone": "M3",
+      "file": "solution/reference_app/idempotent_sink.py",
+      "description": "Allow orphan unlike to subtract net_likes when user never liked the post",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1719.96,
+      "killing_evidence": [
+        "E   AssertionError: assert 2 == (2 + 1)",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:827: AssertionError: assert 2 == (2 + 1)",
+        "E   AssertionError: assert '4e99b84f808d...db34f1be4eae4' == '4b5906b25c96...a387f97f0ee3c'",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:953: AssertionError: assert '4e99b84f808d...db34f1be4eae4' == '4b5906b25c96...a387f97f0ee3c'"
+      ]
+    },
+    {
+      "mutant_id": "MUT-13",
+      "milestone": "M3",
+      "file": "solution/reference_app/idempotent_sink.py",
+      "description": "Allow redundant repeat like (different event_id) to double-count net_likes",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1926.7,
+      "killing_evidence": [
+        "E   AssertionError: assert 5 == 4",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:653: AssertionError: assert 5 == 4",
+        "E   AssertionError: assert '95f513aedf76...04e926d5bac0d' == 'fbb9f050f9cd...52351a34a30b5'",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:953: AssertionError: assert '95f513aedf76...04e926d5bac0d' == 'fbb9f050f9cd...52351a34a30b5'"
+      ]
+    },
+    {
+      "mutant_id": "MUT-14",
+      "milestone": "M4",
+      "file": "solution/reference_app/backfill_runner.py",
+      "description": "Break atomic rollback safety by committing partition swap before fault-injection boundary",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1852.07,
+      "killing_evidence": [
+        "E   AssertionError: assert 'a013576c29c8...c9784bbf1dc11' == '4ccfde19d29c...0947e7d0ac383'",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:808: AssertionError: assert 'a013576c29c8...c9784bbf1dc11' == '4ccfde19d29c...0947e7d0ac383'",
+        "FAILED tests/test_outputs.py::test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation"
+      ]
+    },
+    {
+      "mutant_id": "MUT-15",
+      "milestone": "M4",
+      "file": "solution/reference_app/backfill_runner.py",
+      "description": "Skip cascading reaction-state rebuild to downstream partitions after historical recovery",
+      "killed": true,
+      "exit_code": 1,
+      "elapsed_ms": 1856.37,
+      "killing_evidence": [
+        "E   AssertionError: assert 1 == (1 + 1)",
+        "F:\\wuxianliu\\clawhunt_tasks\\task_18580_social_pipeline_harbor\\tests\\test_outputs.py:827: AssertionError: assert 1 == (1 + 1)",
+        "FAILED tests/test_outputs.py::test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+version = "1.0"
+
+[metadata]
+task_id = "18580"
+sub_id = "#09567"
+title = "PulseStream-Social: Multi-Version Engagement Schema Registry, Event-Time Watermark Windows, Idempotent SQLite Sink & Atomic Partition Backfill"
+category = "data-engineering"
+domain = "social-content-pipeline"
+task_type = "data-pipeline-refactoring"
+difficulty = "hard"
+author = "AntigravityCraft"
+license = "MIT-with-AI-Training-Eval-Grant"
+tags = ["harbor", "ultra-long-horizon", "social-content", "data-pipeline-refactoring", "schema-evolution", "dlq-isolation", "event-time-watermark", "allowed-lateness", "exactly-once", "reaction-state-machine", "sqlite-wal", "atomic-backfill", "lineage-reconciliation"]
+
+[verifier]
+timeout_sec = 300.0
+command = "bash /tests/test.sh"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 512
+storage_mb = 2048
+allow_internet = false

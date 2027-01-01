@@ -1,0 +1,26 @@
+=== PulseStream-Social (#18580 / #09567) Mutation Testing Run (2027-01-01T03:50:05.664365Z) ===
+Reproducibility: byte_reproducible=false (live host execution timings; 15/15 kill verdicts deterministic)
+[KILLED] MUT-01 (M1 schema_registry.py) exit=1 (1851.02 ms) — Reject legacy v1 payloads that omit optional schema_version key
+[KILLED] MUT-02 (M1 schema_registry.py) exit=1 (1868.3 ms) — Disable future clock skew guard (accept arbitrarily future client timestamps)
+[KILLED] MUT-03 (M1 schema_registry.py) exit=1 (1836.09 ms) — Allow negative v2 dwell_ms values instead of quarantining to DLQ
+[KILLED] MUT-04 (M1 schema_registry.py) exit=1 (1979.4 ms) — Drop forward-compatible unknown optional v2 extension fields instead of preserving in raw_extras
+[KILLED] MUT-05 (M1 schema_registry.py) exit=1 (2045.9 ms) — Disable ISO-2 uppercase country_code validation for v2 events
+[KILLED] MUT-06 (M2 watermark_window.py) exit=1 (1873.34 ms) — Allow event-time watermark to regress backwards when a late event arrives
+[KILLED] MUT-07 (M2 watermark_window.py) exit=1 (2052.92 ms) — Off-by-one allowed-lateness boundary (> instead of >= on window expiration)
+[KILLED] MUT-08 (M2 watermark_window.py) exit=1 (2117.27 ms) — Silently drop late-allowed events instead of folding into hourly windows
+[KILLED] MUT-09 (M2 watermark_window.py) exit=1 (2467.39 ms) — Suppress CorrectionDelta emission when folding late events into closed windows
+[KILLED] MUT-10 (M3 idempotent_sink.py) exit=1 (1995.58 ms) — Revert SQLite journal mode from WAL to DELETE
+[KILLED] MUT-11 (M3 idempotent_sink.py) exit=1 (2410.7 ms) — Bypass pre-watermark duplicate existence check so late retries pollute LATE_BEYOND_WATERMARK DLQ
+[KILLED] MUT-12 (M3 idempotent_sink.py) exit=1 (1719.96 ms) — Allow orphan unlike to subtract net_likes when user never liked the post
+[KILLED] MUT-13 (M3 idempotent_sink.py) exit=1 (1926.7 ms) — Allow redundant repeat like (different event_id) to double-count net_likes
+[KILLED] MUT-14 (M4 backfill_runner.py) exit=1 (1852.07 ms) — Break atomic rollback safety by committing partition swap before fault-injection boundary
+[KILLED] MUT-15 (M4 backfill_runner.py) exit=1 (1856.37 ms) — Skip cascading reaction-state rebuild to downstream partitions after historical recovery
+
+=== SUMMARY ===
+{
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "passed": true
+}

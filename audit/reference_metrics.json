@@ -1,0 +1,81 @@
+{
+  "task_id": 18580,
+  "sub_id": "#09567",
+  "project": "PulseStream-Social",
+  "recorded_at_utc": "2027-01-01T03:50:05.550586Z",
+  "reproducibility": {
+    "run_type": "live_host_benchmark_snapshot",
+    "byte_reproducible": false,
+    "verdict_reproducible": true,
+    "note": "Exact elapsed_ms, events_per_sec, and rss_end_mb vary by host hardware; 0 discrepancies, exact metric checksum, DLQ isolation, late folding, duplicate zero-insert replay, SQLite WAL mode, and SLA gates reproduce deterministically.",
+    "host_env": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.3",
+      "sqlite": "3.45.1"
+    }
+  },
+  "baseline_v1_snapshot": {
+    "pipeline_mode": "legacy_v1_baseline",
+    "events_ingested": 120,
+    "journal_mode": "delete",
+    "v2_supported": false,
+    "dlq_isolated": 0,
+    "late_folded": 0,
+    "backfill_supported": false,
+    "discrepancy_count": -1,
+    "elapsed_ms": 26.88,
+    "rss_end_mb": 24.09
+  },
+  "reference_v2_12h_benchmark": {
+    "pipeline_mode": "pulsestream_v2_refactored",
+    "seed": 202618580,
+    "hours": 12,
+    "partitions_count": 12,
+    "raw_stream_records": 3938,
+    "stream_accepted_new": 3228,
+    "stream_duplicates_skipped": 390,
+    "stream_dlq_malformed": 240,
+    "stream_dlq_late_dropped": 80,
+    "stream_late_folded": 559,
+    "correction_deltas_emitted": 584,
+    "replay_accepted_new": 0,
+    "pre_backfill_discrepancies": 0,
+    "backfill_targets": [
+      "2026-04-12T00",
+      "2026-04-12T01",
+      "2026-04-12T02"
+    ],
+    "backfill_status": "COMMITTED",
+    "backfill_late_recovered": 26,
+    "backfill_rows_replaced": 267,
+    "post_backfill_discrepancies": 0,
+    "post_backfill_consistent": true,
+    "post_backfill_checksum": "69bcbb20166563f14cb6c32136510767b4ffd768cf2c2287281d1041516c278f",
+    "journal_mode": "wal",
+    "total_accepted_events_in_db": 3254,
+    "total_impressions": 1302,
+    "total_effective_likes": 950,
+    "total_effective_unlikes": 62,
+    "total_net_likes": 888,
+    "total_comments": 393,
+    "total_shares": 286,
+    "total_score_pts": 31447,
+    "elapsed_ms": 538.56,
+    "events_per_sec": 7312.09,
+    "rss_end_mb": 35.23
+  },
+  "sla_checks": {
+    "hours_eq_12": true,
+    "elapsed_lt_5000ms": true,
+    "events_per_sec_gte_500": true,
+    "rss_end_lt_128mb": true,
+    "journal_mode_wal": true,
+    "replay_zero_new_inserts": true,
+    "pre_backfill_zero_discrepancies": true,
+    "post_backfill_zero_discrepancies": true,
+    "post_backfill_consistent": true,
+    "positive_dlq_malformed": true,
+    "positive_late_folded": true,
+    "positive_backfill_late_recovered": true
+  }
+}

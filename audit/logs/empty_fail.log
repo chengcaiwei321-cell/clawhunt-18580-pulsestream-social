@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_18580_social_pipeline_harbor
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_v1_clean_event_ingestion_regression PASSED   [ 16%]
+tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation FAILED [ 33%]
+tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections FAILED [ 50%]
+tests/test_outputs.py::test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay FAILED [ 66%]
+tests/test_outputs.py::test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation FAILED [ 83%]
+tests/test_outputs.py::test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat FAILED [100%]
+
+================================== FAILURES ===================================
+_______________ test_m1_schema_registry_v1_v2_and_dlq_isolation _______________
+tests\test_outputs.py:364: in test_m1_schema_registry_v1_v2_and_dlq_isolation
+    accepted, dlq = reg.ingest_batch(mixed_batch)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:103: in ingest_batch
+    ev, _ = self.parse_and_validate(raw, default_ingest_ts_ms=default_ingest_ts_ms)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:92: in parse_and_validate
+    ev = parse_v1_event(raw_record, default_ingest_ts_ms=default_ingest_ts_ms)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:30: in parse_v1_event
+    raise ValueError(f"Unsupported schema_version in legacy v1 parser: {version!r}")
+E   ValueError: Unsupported schema_version in legacy v1 parser: 'v2'
+_________ test_m2_watermark_allowed_lateness_and_trending_corrections _________
+tests\test_outputs.py:459: in test_m2_watermark_allowed_lateness_and_trending_corrections
+    agg.process_raw_batch(batch1, registry=reg)
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\watermark_window.py:119: in process_raw_batch
+    accepted, dlq = reg.ingest_batch(raw_events)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:103: in ingest_batch
+    ev, _ = self.parse_and_validate(raw, default_ingest_ts_ms=default_ingest_ts_ms)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:92: in parse_and_validate
+    ev = parse_v1_event(raw_record, default_ingest_ts_ms=default_ingest_ts_ms)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:30: in parse_v1_event
+    raise ValueError(f"Unsupported schema_version in legacy v1 parser: {version!r}")
+E   ValueError: Unsupported schema_version in legacy v1 parser: 'v2'
+______ test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay _______
+tests\test_outputs.py:558: in test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay
+    assert sink.get_journal_mode() == "wal"
+E   AssertionError: assert 'delete' == 'wal'
+E     
+E     - wal
+E     + delete
+_ test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation _
+tests\test_outputs.py:781: in test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation
+    sink.ingest_raw_batch(stream)
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\idempotent_sink.py:99: in ingest_raw_batch
+    accepted, _ = self.registry.ingest_batch(raw_list)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:103: in ingest_batch
+    ev, _ = self.parse_and_validate(raw, default_ingest_ts_ms=default_ingest_ts_ms)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\C\AppData\Local\Temp\pulsestream_trial_9nml5jic\baseline_ws\app\schema_registry.py:91: in parse_and_validate
+    raise TypeError("Legacy SchemaRegistry cannot parse non-dict payloads")
+E   TypeError: Legacy SchemaRegistry cannot parse non-dict payloads
+______ test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat ______
+tests\test_outputs.py:911: in test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat
+    assert bm["pipeline_mode"] == "pulsestream_v2_refactored"
+E   AssertionError: assert 'legacy_v1_baseline' == 'pulsestream_v2_refactored'
+E     
+E     - pulsestream_v2_refactored
+E     + legacy_v1_baseline
+=========================== short test summary info ===========================
+FAILED tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation
+FAILED tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections
+FAILED tests/test_outputs.py::test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay
+FAILED tests/test_outputs.py::test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation
+FAILED tests/test_outputs.py::test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat
+========================= 5 failed, 1 passed in 0.46s =========================

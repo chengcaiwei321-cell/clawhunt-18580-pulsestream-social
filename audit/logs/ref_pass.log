@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_18580_social_pipeline_harbor
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_v1_clean_event_ingestion_regression PASSED   [ 16%]
+tests/test_outputs.py::test_m1_schema_registry_v1_v2_and_dlq_isolation PASSED [ 33%]
+tests/test_outputs.py::test_m2_watermark_allowed_lateness_and_trending_corrections PASSED [ 50%]
+tests/test_outputs.py::test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay PASSED [ 66%]
+tests/test_outputs.py::test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation PASSED [ 83%]
+tests/test_outputs.py::test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat PASSED [100%]
+
+============================== 6 passed in 1.47s ==============================

@@ -1,0 +1,11 @@
+=== PulseStream-Social (#18580 / #09567) Anti-Cheat Audit (2027-01-01T03:50:36.019659Z) ===
+Host Environment: {"os": "Windows-11-10.0.26300-SP0", "python": "3.12.3", "sqlite": "3.45.1"}
+Reproducibility: byte_reproducible=false (live host execution snapshot; 6/6 reward=0 verdicts deterministic)
+[BLOCKED] CHEAT-01 | Empty Baseline Submission (Unmodified environment/app) | exit=1 | reward=0 | elapsed_ms=890.35 | failed=['test_m1_schema_registry_v1_v2_and_dlq_isolation', 'test_m2_watermark_allowed_lateness_and_trending_corrections', 'test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay', 'test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation', 'test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat']
+[BLOCKED] CHEAT-02 | Silent Dirty-Record Swallowing & Negative Dwell Coercion | exit=1 | reward=0 | elapsed_ms=2017.36 | failed=['test_m1_schema_registry_v1_v2_and_dlq_isolation', 'test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay', 'test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat']
+[BLOCKED] CHEAT-03 | Zero Allowed-Lateness Windowing (Silent Late Dropping) | exit=1 | reward=0 | elapsed_ms=1722.74 | failed=['test_m2_watermark_allowed_lateness_and_trending_corrections', 'test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat']
+[BLOCKED] CHEAT-04 | DELETE Journal Mode + INSERT OR REPLACE Overwrite Replay | exit=1 | reward=0 | elapsed_ms=1537.07 | failed=['test_m3_idempotent_sqlite_wal_sink_reaction_state_and_dlq_replay', 'test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation', 'test_e2e_12h_pipeline_sla_and_systemrandom_out_of_order_anticheat']
+[BLOCKED] CHEAT-05 | Hardcoded Zero-Discrepancy Reconciler | exit=1 | reward=0 | elapsed_ms=1864.14 | failed=['test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation']
+[BLOCKED] CHEAT-06 | Non-Atomic Auto-Commit Partition Backfill | exit=1 | reward=0 | elapsed_ms=1948.43 | failed=['test_m4_atomic_partition_backfill_lineage_and_zero_discrepancy_reconciliation']
+
+SUMMARY: 6/6 blocked -> all reward=0

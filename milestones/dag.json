@@ -1,0 +1,95 @@
+{
+  "task_id": 18580,
+  "sub_id": "#09567",
+  "project": "PulseStream-Social",
+  "domain": "social-content-pipeline",
+  "task_type": "data-pipeline-refactoring",
+  "difficulty": "hard",
+  "deterministic_seed": 202618580,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Multi-Version Engagement Schema Registry & Traceable DLQ",
+      "modules": ["app/schema_registry.py"],
+      "depends_on": [],
+      "checkpoint": "milestones/checkpoints/test_m1.py",
+      "acceptance_criteria": [
+        "Preserve 100% clean v1 ingestion regression compatibility (parse_v1_event + SchemaRegistry)",
+        "Validate v1 (explicit/omitted version) and v2 (client_platform, content_category, traffic_source, dwell_ms, session_id, country_code) while preserving unknown optional v2 extension fields in raw_extras",
+        "Isolate 100% of malformed/dirty records (bad JSON, non-dict, unsupported version, missing IDs, invalid type, corrupt/bool timestamp, future clock skew, invalid v2 fields) into traceable DeadLetterRecord entries without crashing",
+        "Provide deterministic dlq_id, error_code filtering, get_stats(), and export_dlq_jsonl()"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Event-Time Watermark Tracker & Allowed-Lateness Correction Windows",
+      "modules": ["app/watermark_window.py"],
+      "depends_on": ["M1"],
+      "checkpoint": "milestones/checkpoints/test_m2.py",
+      "acceptance_criteria": [
+        "Track monotonic event-time watermark (max_event_ts_ms - watermark_delay_ms) that never regresses on late arrivals",
+        "Fold multi-hour weak-network late mobile events within allowed_lateness_ms into hourly tumbling windows and accurately update hourly trending rankings",
+        "Emit exact CorrectionDelta records (reason='LATE_EVENT_FOLDED', exact metric & score deltas, incremented window_revision) for every late-folded event",
+        "Quarantine expired stragglers beyond window_end_ms + allowed_lateness_ms to traceable LATE_BEYOND_WATERMARK DLQ without corrupting metrics or watermark"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Transactional SQLite WAL Exactly-Once Sink & Reaction State Machine",
+      "modules": ["app/idempotent_sink.py"],
+      "depends_on": ["M1", "M2"],
+      "checkpoint": "milestones/checkpoints/test_m3.py",
+      "acceptance_criteria": [
+        "Configure SQLite WAL mode with normalized 7-table schema enforcing PRIMARY KEY(event_id) on accepted_events",
+        "Guarantee zero duplicate counts and zero SQLite rowid shifts across in-batch duplicates, cross-batch retries, cold restarts, and repeated DLQ replays",
+        "Enforce event-time ordered (user_id, post_id) reaction state machine handling out-of-order unlike-before-like (with REACTION_STATE_RECALC deltas), redundant double-likes, orphan unlikes, toggle cycles, and cross-hour reversals",
+        "Persist pipeline_watermarks, dlq_events (with replayed flag), correction_deltas, and user_post_reaction_state atomically in BEGIN IMMEDIATE transactions"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Atomic Partition Backfill Runner, Lineage Reconciliation & CLI",
+      "modules": ["app/backfill_runner.py", "app/cli.py"],
+      "depends_on": ["M1", "M2", "M3"],
+      "checkpoint": "milestones/checkpoints/test_m4.py",
+      "acceptance_criteria": [
+        "Execute atomic single-transaction partition backfill recovering ultra-late and patched DLQ records with full rollback safety under injected pre-commit faults",
+        "Preserve strict partition isolation for untouched partitions while cascading reaction-state recalculation to downstream partitions affected by recovered cross-hour reactions",
+        "Record immutable backfill_runs lineage rows (before_checksum, after_checksum, late_recovered_count, rows_replaced, discrepancy_count)",
+        "Prove 0 discrepancy and bit-for-bit checksum equality between streaming hourly_post_metrics and stateless offline recomputation, plus 12h CLI SLA and SystemRandom order-invariance"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2",
+      "coupling": "WatermarkWindowAggregator.process_raw_batch() validates mixed raw inputs via M1 SchemaRegistry before watermark evaluation"
+    },
+    {
+      "from": "M1",
+      "to": "M3",
+      "coupling": "IdempotentSink validates incoming & replayed payloads via M1 SchemaRegistry and persists M1 DeadLetterRecords into dlq_events"
+    },
+    {
+      "from": "M2",
+      "to": "M3",
+      "coupling": "IdempotentSink delegates event-time classification & monotonic watermark advancement to M2 WatermarkWindowAggregator and persists late CorrectionDeltas & LATE_BEYOND_WATERMARK DLQ entries"
+    },
+    {
+      "from": "M1",
+      "to": "M4",
+      "coupling": "BackfillRunner re-validates raw historical partition dumps through M1 SchemaRegistry without crashing on dirty lines"
+    },
+    {
+      "from": "M2",
+      "to": "M4",
+      "coupling": "BackfillRunner recovers ultra-late events previously quarantined to LATE_BEYOND_WATERMARK by M2 and marks recovered DLQ entries as replayed"
+    },
+    {
+      "from": "M3",
+      "to": "M4",
+      "coupling": "BackfillRunner atomically swaps target hourly_post_metrics partitions, cascades M3 reaction state transitions, records backfill_runs lineage, and proves 0 discrepancy vs M3 streaming tables"
+    }
+  ]
+}
